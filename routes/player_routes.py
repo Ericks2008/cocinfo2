@@ -1,6 +1,8 @@
 # ./routes/player_routes.py
 
-from flask import Blueprint, render_template, request, current_app, flash
+from ast import If
+
+from flask import Blueprint, json, render_template, request, current_app, flash
 import urllib.parse
 import copy
 
@@ -39,8 +41,26 @@ def display_player_info(player_tag):
         flash("An unexpected error occurred while fetching player data. Please try again later.", 'danger')
         player_data = None # Ensure PlayerData is None
 
+    if player_data and 'history' in player_data['playerprogress'] and \
+        player_data['playerprogress']['history']:
+        player_history = player_data['playerprogress']['history']
+        player_history_len = len(player_data['playerprogress']['history'])
+        for achievement in player_data['achievements']:
+            Activity_data = [None] * ( player_history_len - 1 )
+            Activity_sum = 0
+            for i in range(1, player_history_len-1):
+                if player_history[i] in player_data['playerprogress'] and \
+                    achievement['name'] in player_data['playerprogress'][player_history[i]]:
+                    Activity_data[player_history_len - i - 1] = player_data['playerprogress'][player_history[i]][achievement['name']]
+                    Activity_sum += Activity_data[player_history_len - i - 1]
+            achievement['Activity_data'] = Activity_data
+            achievement['Activity_sum'] = Activity_sum
+            achievement['Activity_data_len'] = len(Activity_data)
+
+    dumpdata = json.dumps(player_data, indent=4).replace("\n", "<br>")  
     return render_template('player_info.html', ThisHTML="player", PlayerData=player_data, 
                            PlayerMetric=PlayerMetric, form=form, 
+                           dumpdata=dumpdata,
                            cocparm=current_app.cocinfo_cocparm)
 
 @player_bp.route('/player/<string:player_tag>/upgrade/progress', methods=['GET'])

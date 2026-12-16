@@ -39,6 +39,7 @@
       Player data is not available.
     </div>
   {% endif %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -48,6 +49,7 @@
       <thead>
         <tr>
           <th class="sticky-header sticky-column-left sticky-corner">Player Progress</th>
+          <th colspan="2" class="text-center sticky-header">Summary</th>
           {% for historyDate in PlayerData['playerprogress']['history'] %}
           <th class="sticky-header text-center text-nowrap">{{ historyDate[5:] }}</th>
           {% endfor %}
@@ -58,6 +60,10 @@
         {% for metric in PlayerMetric %}
           <tr>
             <th class="sticky-column-left text-nowrap">{{ metric }}</th>
+            <td class="text-center">
+            </td>
+            <td class="text-center object-fit-fill">
+            </td>
             {% for historyDate in PlayerData['playerprogress']['history'] %}
               <td class="text-center">{% if metric in PlayerData['playerprogress'][historyDate] %}
                 {{ PlayerData['playerprogress'][historyDate][metric] }}{% else %}-{% endif %}</td>
@@ -69,6 +75,17 @@
         {% for achievement in PlayerData['achievements'] %}
           <tr>
             <th class="sticky-column-left text-nowrap small">{{ achievement['info'] }}</th>
+            <td class="text-center">
+              {{ achievement.Activity_sum }}
+            </td>
+            <td class="text-center object-fit-fill">
+              <canvas
+                  class="activity-chart"
+                  data-values='{{ achievement.Activity_data | tojson }}'
+                  width="{{ achievement.Activity_data_len }}"
+                  height="35" >
+              </canvas>
+            </td>
             {% for historyDate in PlayerData['playerprogress']['history'] %}
               <td class="text-center">{% if achievement['name'] in PlayerData['playerprogress'][historyDate] %}
                 {{ PlayerData['playerprogress'][historyDate][achievement['name']] }}{% else %}-{% endif %}</td>
@@ -79,4 +96,5 @@
     </table>
   </div>
   {% endif %}
+  {# dumpdata|safe #}
 {% endblock %}

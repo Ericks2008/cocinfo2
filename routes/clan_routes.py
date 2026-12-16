@@ -26,13 +26,46 @@ def clan():
     return render_template('clan.html', ThisHTML="clan", ClanData=cocdata, 
                            cocparm=current_app.cocinfo_cocparm)
 
-@clan_bp.route('/clan/<string:clan_tag>/info')
-def get_clan_details(clan_tag:None):
+@clan_bp.route('/clan/<string:clan_tag>/info2')
+def get_clan_details2(clan_tag:None):
     # get_clan_details replace claninfo
     data = current_app.coc_api_client.get_clan_details(clan_tag)
     return render_template('claninfo.html', ClanNameTag=clan_tag, ClanData=data, ThisHTML="clan",
                            cocparm=current_app.cocinfo_cocparm,)
 
+@clan_bp.route('/clan/<string:clan_tag>/info')
+def get_clan_details(clan_tag:None):
+    # get_clan_details replace claninfo
+
+    try:
+        clan_data = current_app.coc_api_client.get_clan_progress(clan_tag, 'Conqueror') 
+        if clan_data and 'error' in clan_data:
+            flash(f"Error fetching clan progress data: {clan_data['error']}", 'danger')
+            clan_data = None
+        elif not clan_data:
+            flash(f"Could not retrieve clan progress data for tag: {clan_tag}.", 'warning')
+    except Exception as e:
+        current_app.logger.error(f"Error calling clan progress API for {clan_tag}: {e}")
+        flash("An unexpected error occurred while fetching clan troops data. Please try again later.", 'danger')
+        clan_data = None
+
+    if 'clanprogress' in clan_data and 'history' in clan_data['clanprogress']:
+        clanprogress_history = clan_data['clanprogress']['history']
+        for member in clan_data['memberList']:
+            Conqueror_data = [None] * 30
+            Conqueror_sum = 0
+            if 'clanprogress' in member:
+                for i in range(1, 31):
+                    if clanprogress_history[i] in member['clanprogress']:
+                        Conqueror_data[30 - i] = member['clanprogress'][clanprogress_history[i]]
+                        Conqueror_sum += member['clanprogress'][clanprogress_history[i]]
+                member['Conqueror_sum'] = Conqueror_sum
+                member['Conqueror_data'] = Conqueror_data
+
+    dumpdata = json.dumps(clan_data, indent=4).replace("\n", "<br>")    
+    return render_template('claninfo.html', ClanNameTag=clan_tag, ClanData=clan_data, ThisHTML="clan",
+                           dumpdata=dumpdata,
+                           cocparm=current_app.cocinfo_cocparm,)
 
 @clan_bp.route('/clan/<clan_tag>/supertroops', methods=['GET'])
 def supertroops(clan_tag):
@@ -74,15 +107,33 @@ def display_clan_progress(clan_tag):
     try:
         clan_data = current_app.coc_api_client.get_clan_progress(clan_tag, achievement) 
         if clan_data and 'error' in clan_data:
-            flash(f"Error fetching clan troops data: {clan_data['error']}", 'danger')
+            flash(f"Error fetching clan progress data: {clan_data['error']}", 'danger')
             clan_data = None
         elif not clan_data:
-            flash(f"Could not retrieve clan troops data for tag: {clan_tag}.", 'warning')
+            flash(f"Could not retrieve clan progress data for tag: {clan_tag}.", 'warning')
     except Exception as e:
-        current_app.logger.error(f"Error calling clan troops API for {clan_tag}: {e}")
+        current_app.logger.error(f"Error calling clan progress API for {clan_tag}: {e}")
         flash("An unexpected error occurred while fetching clan troops data. Please try again later.", 'danger')
         clan_data = None
+
+    if 'clanprogress' in clan_data and 'history' in clan_data['clanprogress']:
+        clanprogress_history = clan_data['clanprogress']['history']
+        clanprogress_history_len = len(clanprogress_history)
+        for member in clan_data['memberList']:
+            Activity_data = [None] * ( clanprogress_history_len - 1 )
+            Activity_sum = 0
+            if 'clanprogress' in member:
+                for i in range(1, clanprogress_history_len-1):
+                    if clanprogress_history[i] in member['clanprogress']:
+                        Activity_data[clanprogress_history_len - i - 1] = member['clanprogress'][clanprogress_history[i]]
+                        Activity_sum += member['clanprogress'][clanprogress_history[i]]
+                member['Activity_sum'] = Activity_sum
+                member['Activity_data'] = Activity_data
+                member['Activity_data_len'] = len(Activity_data)
+
+    dumpdata = json.dumps(clan_data, indent=4).replace("\n", "<br>")     
     return render_template('clanprogress.html', ThitHTML='clanprogress', ClanData=clan_data,
+                           dumpdata=dumpdata,
                            cocparm=current_app.cocinfo_cocparm)
 
 

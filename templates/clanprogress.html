@@ -53,6 +53,7 @@
         Clan data ia unavailable.
     </div>
   {% endif %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -63,7 +64,8 @@
         <tr>
           <th class="sticky-header" style="left: 0; z-index : 1020;">
               <label>{{ ClanData['clanprogress']['name'] | default('Metric') }}</label></th>
-          {% for historyDate in ClanData['clanprogress']['history'] %}
+          <th colspan="2" class="text-center sticky-header">Summary</th>
+          {% for historyDate in ClanData['clanprogress']['history'][1:] %}
           <th class="text-center sticky-header" style="z-index: 1010;">
               <label>{{ historyDate[-5:] }}</label></th>
           {% endfor %}
@@ -74,7 +76,18 @@
           <tr>
             <th class="sticky-header" style="left: 0; z-index: 1000;">
                 <a href="{{ url_for('player_bp.display_player_info', player_tag=member["tag"][1:]) }}" class="text-decoration-none">{{ member["name"] }}</a></th>
-            {% for history_date in ClanData['clanprogress']['history'] %}
+            <td class="text-center">
+              {{ member.Activity_sum }}
+            </td>
+            <td class="text-center object-fit-fill">
+              <canvas
+                  class="activity-chart"
+                  data-values='{{ member.Activity_data | tojson }}'
+                  width="{{ member.Activity_data_len }}"
+                  height="35" >
+              </canvas>
+            </td>
+            {% for history_date in ClanData['clanprogress']['history'][1:] %}
             <td class="text-center">{{ member['clanprogress'][history_date] }}</td>
             {% endfor %}
           </tr>
@@ -83,6 +96,7 @@
     </table>
   </div>
 {% endif %}
+{# dumpdata|safe #}
 {% endblock %}
 
 

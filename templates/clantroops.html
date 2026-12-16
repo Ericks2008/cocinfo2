@@ -48,6 +48,7 @@
           {% for item in heroeslist %}
             <th class="text-center sticky-header" colspan="3">
               <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}" 
+              title="{{ item }}" 
               class="rounded border border-warning d-block mx-auto mb-1"></th>
           {% endfor %}
 
@@ -56,6 +57,7 @@
           {% for item in heroequipmentslist %}
           <th class="text-center sticky-header">
               <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}" 
+              title="{{ item }}" 
               class="rounded border border-warning d-block mx-auto mb-1"></th>
           {% endfor %}
 
@@ -68,7 +70,8 @@
           {% for item_type in [petslist, siegemachinelist, troopslist, darktroopslist, spellslist] %}
             {% for item in item_type %}
               <th class="text-center sticky-header">
-                <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}" 
+                <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}"
+                title="{{ item }}" 
                 class="rounded border border-warning d-block mx-auto mb-1"></th>
             {% endfor %}
           {% endfor %}
@@ -101,7 +104,7 @@
                   <td class="text-center">
                     {% if hero_data and hero_data.equipment is defined and hero_data.equipment[i] is defined %}
                       <img height="30" width="30" src="{{ url_for('static', filename=icon[hero_data.equipment[i].name]) }}" 
-                        alt="{{ hero_data.equipment[i].name }}">
+                        alt="{{ hero_data.equipment[i].name }}" title="{{ hero_data.equipment[i].name }}">
                     {% else %}
                       &nbsp;
                     {% endif %}

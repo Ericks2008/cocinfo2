@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{#% extends 'base.html' %#}
 
 {% block header %}
   <h1>{% block title %}&#32085;&#22320;&#36870;&#35186;&#23478;&#26063;{% endblock%}</h1>
@@ -6,6 +6,39 @@
 
 {% block content %}
   <h2>Result Date</h2>
-  <h4>Start Date: {{ session['startdate'] }}</h4>
-  <h4>End Date: {{ session['enddate'] }}</h4>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+ 
+
+
+
+  <table class="table">
+      <thead>
+          <tr>
+              <th>Clan Member</th>
+              <th>30 Days Activity</th>
+          </tr>
+      </thead>
+      <tbody>
+          {% for member in members %}
+          <tr>
+              <td>{{ member.name }}</td>
+              <td style="width:150px; height:40px;">
+                  <canvas
+                      class="activity-chart"
+                      data-values='{{ member.activity | tojson }}'
+                      width="50"
+                      height="35" >
+                  </canvas>
+              </td>
+          </tr>
+          {% endfor %}
+      </tbody>
+  </table>
+
+
+ <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
 {% endblock %}

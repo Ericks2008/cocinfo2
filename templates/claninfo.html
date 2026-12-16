@@ -30,6 +30,7 @@
         Clan data is unavailable.
     </div>
   {% endif %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 {% endblock %}
 
 {% block content %}
@@ -44,7 +45,7 @@
             <th class="text-center">Role / warPref</th>
             <th class="text-center">Donated</th>
             <th class="text-center">Received</th>
-            <th class="text-center">AttackWins</th>
+            <th colspan="2" class="text-center">Battle Win (30 days)</th>
             <th class="text-center">Past CWL Stats</th>
           </tr>
         </thead>
@@ -70,7 +71,17 @@
               </td>
               <td class="text-center">{{ member["donations"] }}</td>
               <td class="text-center">{{ member["donationsReceived"] }}</td>
-              <td class="text-center">{{ member['attackWins'] }}</td>
+              <td class="text-center">
+                {{ member.Conqueror_sum }}
+              </td>
+              <td class="text-center object-fit-fill">
+                <canvas
+                    class="activity-chart"
+                    data-values='{{ member.Conqueror_data | tojson }}'
+                    width="50"
+                    height="35" >
+                </canvas>
+              </td>
               <td class="text-center"><a href="https://clashspot.net/en/player/{{ member["tag"][1:] }}/war-statistics/home-village?type=cwl&month=6" 
                       target="_blank" rel="noopener noreferrer" class="btn btn-outline-info btn-sm">CWL Stats</a></td>
             </tr>
@@ -79,4 +90,5 @@
       </table>
     </div>
   {% endif %}
+  {# dumpdata|safe #}
 {% endblock %}

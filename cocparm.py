@@ -273,6 +273,12 @@ cocparm = {
     13 : {'max' : 18, 'min' : 18}, 12 : {'max' : 18, 'min' : 15}, 11 : {'max' : 15, 'min' : 15},
     10 : {'max' : 15, 'min' : 12}, 9 : {'max' : 12, 'min' : 12}, 8 : {'max' : 12, 'min' : 0}
     },
+    'Portal Pendant' : {
+    18 : {'max' : 27, 'min' : 27}, 17 : {'max' : 27, 'min' : 27},
+    16 : {'max' : 27, 'min' : 24}, 15 : {'max' : 24, 'min' : 21}, 14 : {'max' : 21, 'min' : 18},
+    13 : {'max' : 18, 'min' : 18}, 12 : {'max' : 18, 'min' : 15}, 11 : {'max' : 15, 'min' : 15},
+    10 : {'max' : 15, 'min' : 12}, 9 : {'max' : 12, 'min' : 12}, 8 : {'max' : 12, 'min' : 0}
+    },
     'Fire Heart' : {
     18 : {'max' : 18, 'min' : 18}, 17 : {'max' : 18, 'min' : 18},
     16 : {'max' : 18, 'min' : 18}, 15 : {'max' : 18, 'min' : 18}, 14 : {'max' : 18, 'min' : 15},
@@ -367,7 +373,7 @@ cocparm = {
     13 : {'max' : 4, 'min' : 3}, 12 : {'max' : 3, 'min' : 0}
     },
     'Stone Slammer' : {
-    18 : {'max' : 5, 'min' : 5}, 17 : {'max' : 5, 'min' : 5},
+    18 : {'max' : 6, 'min' : 5}, 17 : {'max' : 5, 'min' : 5},
     16 : {'max' : 5, 'min' : 5}, 15 : {'max' : 5, 'min' : 4}, 14 : {'max' : 4, 'min' : 4},
     13 : {'max' : 4, 'min' : 3}, 12 : {'max' : 3, 'min' : 0}
     },
@@ -408,7 +414,7 @@ cocparm = {
     4 : {'max' : 2, 'min' : 2}, 3 : {'max' : 2, 'min' : 1}
     },
     'Archer' : {
-    18 : {'max' : 13, 'min' : 13}, 17 : {'max' : 13, 'min' : 12},
+    18 : {'max' : 14, 'min' : 13}, 17 : {'max' : 13, 'min' : 12},
     16 : {'max' : 12, 'min' : 11}, 15 : {'max' : 11, 'min' : 10}, 14 : {'max' : 10, 'min' : 9},
     13 : {'max' : 9, 'min' : 9}, 12 : {'max' : 9, 'min' : 8}, 11 : {'max' : 8, 'min' : 7},
     10 : {'max' : 7, 'min' : 6}, 9 : {'max' : 6, 'min' : 5}, 8 : {'max' : 5, 'min' : 4},
@@ -475,7 +481,7 @@ cocparm = {
     10 : {'max' : 6, 'min' : 4}, 9 : {'max' : 4, 'min' : 3}, 8 : {'max' : 3, 'min' : 0}
     },
     'Baby Dragon' : {
-    18 : {'max' : 11, 'min' : 11}, 17 : {'max' : 11, 'min' : 10},
+    18 : {'max' : 12, 'min' : 11}, 17 : {'max' : 11, 'min' : 10},
     16 : {'max' : 10, 'min' : 9}, 15 : {'max' : 9, 'min' : 8}, 14 : {'max' : 8, 'min' : 7},
     13 : {'max' : 7, 'min' : 6}, 12 : {'max' : 6, 'min' : 5}, 11 : {'max' : 5, 'min' : 4},
     10 : {'max' : 4, 'min' : 2}, 9 : {'max' : 2, 'min' : 0}
@@ -502,7 +508,7 @@ cocparm = {
     13 : {'max' : 2, 'min' : 0}
     },
     'Electro Titan' : {
-    18 : {'max' : 4, 'min' : 4}, 17 : {'max' : 4, 'min' : 4},
+    18 : {'max' : 5, 'min' : 4}, 17 : {'max' : 4, 'min' : 4},
     16 : {'max' : 4, 'min' : 3}, 15 : {'max' : 3, 'min' : 2}, 14 : {'max' : 2, 'min' : 0}
     },
     'Root Rider' : {
@@ -526,7 +532,7 @@ cocparm = {
     7 : {'max' : 2, 'min' : 0}
     },
     'Hog Rider' : {
-    18 : {'max' : 14, 'min' : 14}, 17 : {'max' : 14, 'min' : 13},
+    18 : {'max' : 15, 'min' : 14}, 17 : {'max' : 14, 'min' : 13},
     16 : {'max' : 13, 'min' : 12}, 15 : {'max' : 12, 'min' : 11}, 14 : {'max' : 11, 'min' : 10},
     13 : {'max' : 10, 'min' : 9}, 12 : {'max' : 9, 'min' : 7}, 11 : {'max' : 7, 'min' : 6},
     10 : {'max' : 6, 'min' : 5}, 9 : {'max' : 5, 'min' : 4}, 8 : {'max' : 4, 'min' : 2},
@@ -539,19 +545,19 @@ cocparm = {
     10 : {'max' : 5, 'min' : 4}, 9 : {'max' : 4, 'min' : 2}, 8 : {'max' : 2, 'min' : 0}
     },
     'Golem' : {
-    18 : {'max' : 14, 'min' : 14}, 17 : {'max' : 14, 'min' : 13},
+    18 : {'max' : 15, 'min' : 14}, 17 : {'max' : 14, 'min' : 13},
     16 : {'max' : 13, 'min' : 12}, 15 : {'max' : 12, 'min' : 11}, 14 : {'max' : 11, 'min' : 10},
     13 : {'max' : 10, 'min' : 9}, 12 : {'max' : 9, 'min' : 7}, 11 : {'max' : 7, 'min' : 5},
     10 : {'max' : 5, 'min' : 4}, 9 : {'max' : 4, 'min' : 2}, 8 : {'max' : 2, 'min' : 0}
     },
     'Witch' : {
-    18 : {'max' : 7, 'min' : 7}, 17 : {'max' : 7, 'min' : 7},
+    18 : {'max' : 8, 'min' : 7}, 17 : {'max' : 7, 'min' : 7},
     16 : {'max' : 7, 'min' : 6}, 15 : {'max' : 6, 'min' : 5}, 14 : {'max' : 5, 'min' : 5},
     13 : {'max' : 5, 'min' : 5}, 12 : {'max' : 5, 'min' : 4}, 11 : {'max' : 4, 'min' : 3},
     10 : {'max' : 3, 'min' : 2}, 9 : {'max' : 2, 'min' : 0}
     },
     'Lava Hound' : {
-    18 : {'max' : 7, 'min' : 7}, 17 : {'max' : 7, 'min' : 6},
+    18 : {'max' : 8, 'min' : 7}, 17 : {'max' : 7, 'min' : 6},
     16 : {'max' : 6, 'min' : 6}, 15 : {'max' : 6, 'min' : 6}, 14 : {'max' : 6, 'min' : 6},
     13 : {'max' : 6, 'min' : 5}, 12 : {'max' : 5, 'min' : 4}, 11 : {'max' : 4, 'min' : 3},
     10 : {'max' : 3, 'min' : 2}, 9 : {'max' : 2, 'min' : 0}
@@ -584,6 +590,10 @@ cocparm = {
     'Furnace' : {
     18 : {'max' : 4, 'min' : 4}, 17 : {'max' : 4, 'min' : 3},
     16 : {'max' : 3, 'min' : 2}, 15 : {'max' : 2, 'min' : 0}
+    },
+    'Ruin Witch' : {
+        18 : {'max' : 4, 'min' : 3}, 17 : {'max' : 3, 'min' : 2},
+        16 : {'max' : 2, 'min' : 0}
     },
     #################
     # Elixir Spells #
@@ -641,7 +651,7 @@ cocparm = {
     13 : {'max' : 2, 'min' : 0}
     },
     'Revive Spell' : {
-    18 : {'max' : 4, 'min' : 4}, 17 : {'max' : 4, 'min' : 3}, 
+    18 : {'max' : 5, 'min' : 4}, 17 : {'max' : 4, 'min' : 3}, 
     16 : {'max' : 3, 'min' : 2}, 15 : {'max' : 2, 'min' : 0}
     },
     'Totem Spell' : {
@@ -742,6 +752,7 @@ cocparm = {
     'Electro Boots' : 'ElectroBoots.png',
     'Frost Flake' : 'FrostFlake.webp',
     'Meteor Staff' : 'MeteorStaff.webp',
+    'Portal Pendant' : 'PortalPendant.webp',
     'Fire Heart' : 'FireHeart.webp', 
     'Flame Blower' : 'FlameBlower.webp', 
     'Rocket Backpack' : 'RocketBackpack.webp',
@@ -831,6 +842,7 @@ cocparm = {
     'Seeking Shield', 'Royal Gem', 'Haste Vial', 'Hog Rider Puppet', 'Rocket Spear', 'Electro Boots',
     'Frost Flake',
     'Henchmen Puppet', 'Dark Orb', 'Metal Pants', 'Noble Iron', 'Dark Crown', 'Meteor Staff',
+    'Portal Pendant',
     'Fire Heart', 'Flame Blower', 'Rocket Backpack', 'Stun Blaster', 'Electro Fangs', 'Revenge Deck'
     ],
 
