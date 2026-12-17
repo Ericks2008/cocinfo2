@@ -974,7 +974,7 @@ cocparm = {
     'Hog Rider Squad' : 'HogRiderSquad.webp',
     'Miner Squad' : 'MinerSquad.webp',
     'Healer Squad' : 'HealerSquad.webp',
-    'P.E.K.K.A Titan Squad' : 'PEKKATitanSquad.webp',
+    'P.E.K.K.A Titan Squad' : 'PekkaTitanSquad.webp',
     'Dragons Squad' : 'DragonsSquad.webp',
     'Baby Dragon Squad' : 'BabyDragonSquad.webp'
 },
