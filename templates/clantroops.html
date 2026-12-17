@@ -54,11 +54,14 @@
 
           {# Hero Equipment Headers #}
           {% set heroequipmentslist = cocparm['heroequipmentslist'] %}
-          {% for item in heroequipmentslist %}
-          <th class="text-center sticky-header">
-              <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}" 
-              title="{{ item }}" 
-              class="rounded border border-warning d-block mx-auto mb-1"></th>
+          {% for itemgroup in heroequipmentslist %}
+            {% for item in itemgroup %}
+              <th class="text-center sticky-header">
+                  <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}" 
+                  title="{{ item }}" 
+                  class="rounded border border-warning d-block mx-auto mb-1"></th>
+              {% if loop.last %}<th>&nbsp;</th>{% endif %}
+            {% endfor %}
           {% endfor %}
 
           {# Pets, Sieges, Troops, Dark Troops, Spells #}
@@ -67,12 +70,15 @@
           {% set troopslist = cocparm['troopslist'] %}
           {% set darktroopslist = cocparm['darktroopslist'] %}
           {% set spellslist = cocparm['spellslist'] %}
-          {% for item_type in [petslist, siegemachinelist, troopslist, darktroopslist, spellslist] %}
+          {% set squadslist = cocparm['squadslist'] %}
+          {% set icon = cocparm['icon'] %}
+          {% for item_type in [petslist, siegemachinelist, troopslist, darktroopslist, spellslist, squadslist] %}
             {% for item in item_type %}
               <th class="text-center sticky-header">
                 <img height="30" width="30" src="{{ url_for('static', filename=icon[item]) }}" alt="{{ item }}"
                 title="{{ item }}" 
                 class="rounded border border-warning d-block mx-auto mb-1"></th>
+              {% if loop.last %}<th>&nbsp;</th>{% endif %}
             {% endfor %}
           {% endfor %}
          </tr>
@@ -113,19 +119,22 @@
               {% endfor %}
 
               {# hero equipment levels #}
-              {% for item in heroequipmentslist %}
-                <td class="text-center">
-                    {% set eq_data = member.detail.heroEquipmentlist.get(item) %}  
-                    {% if eq_data %}
-                      <span class="badge {{ get_level_badge_class(eq_data.level, troopsdetail[item], member.townHallLevel) }}">
-                        {{ eq_data.level }}
-                      </span>
-                    {% endif %}
-                </td>   
+              {% for itemgroup in heroequipmentslist %}
+                {% for item in itemgroup %}
+                  <td class="text-center">
+                      {% set eq_data = member.detail.heroEquipmentlist.get(item) %}  
+                      {% if eq_data %}
+                        <span class="badge {{ get_level_badge_class(eq_data.level, troopsdetail[item], member.townHallLevel) }}">
+                          {{ eq_data.level }}
+                        </span>
+                      {% endif %}
+                  </td>
+                  {% if loop.last %}<td>&nbsp;</td>{% endif %}
+                {% endfor %}   
               {% endfor %}
 
               {# Pets, Sieges, Troops, Dark Troops, Spells Levels #}  
-              {% for item_type_list in [petslist, siegemachinelist, troopslist, darktroopslist, spellslist] %}
+              {% for item_type_list in [petslist, siegemachinelist, troopslist, darktroopslist, spellslist, squadslist] %}
                 {% for item in item_type_list %}
                   <td class="text-center">
                     {% set data_source = member.detail.troopslist if item_type_list != spellslist else member.detail.spellslist %}
@@ -140,6 +149,7 @@
                       {% endif %}
                     {% endif %}
                   </td>
+                  {% if loop.last %}<td>&nbsp;</td>{% endif %}
                 {% endfor %}
               {% endfor %}
             </tr>
